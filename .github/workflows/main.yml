@@ -1,1 +1,21 @@
+name: Build Breaks Punch
 
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Faust VST3
+        uses: grame-cncm/faust-actions@main
+        with:
+          dsp: breaks_punch.dsp
+          architecture: juce
+          platform: macos
+          target: vst3
+          name: Breaks_Punch
